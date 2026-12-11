@@ -20,6 +20,7 @@ builder.Services.AddCors(o => o.AddDefaultPolicy(p => p.AllowAnyHeader().AllowAn
 var app = builder.Build();
 if (!app.Environment.IsDevelopment()) app.UseExceptionHandler("/Home/Error");
 app.UseHttpsRedirection(); app.UseStaticFiles(); app.UseRouting(); app.UseCors(); app.UseAuthentication(); app.UseAuthorization();
+app.MapControllers();
 app.MapControllerRoute(name: "admin", pattern: "admin/{action=Index}", defaults: new { controller = "Home" });
 app.MapControllerRoute(name: "default", pattern: "{controller=Home}/{action=Index}/{id?}");
 app.MapGet("/health", async (GymDbContext db) => { await db.Database.ExecuteSqlRawAsync("SELECT 1"); return Results.Ok(new { ok = true }); });
