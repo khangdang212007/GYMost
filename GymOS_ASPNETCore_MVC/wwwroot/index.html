@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#16233A">
+  <title>GymOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/train.css">
+</head>
+<body>
+  <header class="top" id="top" hidden></header>
+  <main id="app"></main>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Tập luyện (chuyển từ GymStart): model → view → controller. Script thường, không dùng ES module. -->
+  <script src="/train/models/ExerciseModel.js"></script>
+  <script src="/train/models/WorkoutPlanModel.js"></script>
+  <script src="/train/models/PlanStateModel.js"></script>
+  <script src="/train/models/LogModel.js"></script>
+  <script src="/train/models/SettingsModel.js"></script>
+  <script src="/train/models/BackupModel.js"></script>
+  <script src="/train/views/View.js"></script>
+  <script src="/train/views/LogView.js"></script>
+  <script src="/train/views/BodyMapView.js"></script>
+  <script src="/train/views/FigureView.js"></script>
+  <script src="/train/views/WorkoutView.js"></script>
+  <script src="/train/views/EditViews.js"></script>
+  <script src="/train/controllers/BodyMapController.js"></script>
+  <script src="/train/controllers/HomeController.js"></script>
+  <script src="/train/controllers/LogController.js"></script>
+  <script src="/train/controllers/RestController.js"></script>
+  <script src="/train/controllers/WorkoutController.js"></script>
+  <script src="/train/controllers/EditControllers.js"></script>
+  <script src="/train/store.js"></script>
+  <!-- Quản lý + router chung -->
+  <script src="/app.js"></script>
+</body>
+</html>

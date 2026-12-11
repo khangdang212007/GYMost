@@ -1,0 +1,213 @@
+/* ==========================================================================
+   GymOS – tokens, khung trang, điều hướng, màn Quản lý.
+   Phần Tập luyện (bản đồ cơ thể, giáo án, nhật ký…) nằm ở train.css và dùng chung token này.
+   ========================================================================== */
+
+/* ===== Token ===== */
+:root{
+  color-scheme:light dark;
+  --bg:#F3F5F0;--card:#fff;--soft:#EEF1EA;--soft2:#E4E9DF;--line:#E1E6DC;--line2:#CDD5C8;
+  --ink:#111D33;--ink2:#1B2C4A;--mut:#5B6678;--faint:#8B95A5;
+  --inv:#111D33;--inv2:#1B2C4A;                 /* nền tối đảo (thanh trượt, chip đang chọn) – luôn đi với chữ trắng */
+  --acc:#0F766E;--acc2:#12958A;--acc-t:#0F766E; /* acc: nền nút (chữ trắng) · acc-t: accent dùng làm chữ/viền trên nền thẻ */
+  --hi:#F2C230;--on-hi:#111D33;                 /* vàng điểm nhấn + màu chữ đặt trên nền vàng */
+  --err:#B42318;--err-fill:#B42318;--good:#15803D;
+  --focus:#0B5F58;
+  --navbg:rgba(255,255,255,.86);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --sh1:0 1px 2px rgba(17,29,51,.06),0 4px 14px -6px rgba(17,29,51,.12);
+  --sh2:0 2px 4px rgba(17,29,51,.06),0 14px 28px -12px rgba(17,29,51,.28);
+  /* Thành phần: cổng đăng nhập + thẻ hội viên. Khung thương hiệu luôn tối ở cả hai chế độ sáng/tối. */
+  --gate-top:#1B2C4A;--gate-bottom:#0E1830;--gate-ink:#fff;--gate-mut:#B9C4D3;
+  --gate-glow:#1F8E83;                          /* hội viên: teal */
+  --plate-big:var(--hi);--plate-mid:#DDE4EE;--plate-small:#2BB3A3;--rod:#8B95A5;
+  --field-h:48px;--field-r:14px;
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#0D1422;--card:#162036;--soft:#1F2B45;--soft2:#27365A;--line:#27334D;--line2:#3A4A6C;
+  --ink:#EAF0F7;--ink2:#C5CEDB;--mut:#9AA7BA;--faint:#8C98AD;
+  --inv:#2A3B63;--inv2:#34497A;
+  --acc:#14877D;--acc2:#17A093;--acc-t:#4FD1C0;
+  --err:#FF9A8F;
+  --focus:#F2C230;
+  --navbg:rgba(22,32,54,.88);
+  --sh1:0 1px 2px rgba(0,0,0,.35),0 4px 14px -6px rgba(0,0,0,.5);
+  --sh2:0 2px 4px rgba(0,0,0,.35),0 14px 28px -12px rgba(0,0,0,.65);
+}}
+
+/* ===== Nền tảng ===== */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 'Be Vietnam Pro',system-ui,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+a,button{touch-action:manipulation}button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:10px}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:clamp(26px,6vw,34px);line-height:1.15;letter-spacing:-.02em;margin:6px 0 8px;font-weight:800}
+h2{font-size:18px;margin:30px 0 12px;font-weight:700;display:flex;align-items:baseline;gap:8px}h2 .n{font-size:13px;color:var(--mut);font-weight:600}
+.sub{color:var(--mut);margin:0 0 18px}
+[hidden]{display:none!important}
+
+/* ===== Header + điều hướng ===== */
+.top{display:flex;align-items:center;gap:12px;height:60px;padding:0 16px;background:linear-gradient(180deg,#16233A,#111D33);position:sticky;top:0;z-index:20;box-shadow:0 1px 0 rgba(255,255,255,.06),0 8px 24px -14px rgba(17,29,51,.6)}
+.top :focus-visible{outline-color:var(--hi)}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:20px;letter-spacing:-.01em;text-decoration:none}
+.logo b{color:var(--hi);font-weight:800}
+.logo .mk{width:32px;height:32px;border-radius:10px;background:var(--hi);display:grid;place-items:center;color:var(--on-hi)}.logo .mk svg{width:19px;height:19px;stroke-width:2.2}
+
+/* Công tắc chế độ: Quản lý | Tập luyện */
+.modes{display:flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.1)}
+.modes a{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;color:#C5CEDB;text-decoration:none;font-size:14px;font-weight:600;transition:background .25s var(--ease),color .2s}
+.modes a[aria-current=true]{background:var(--hi);color:var(--on-hi)}
+@media(hover:hover){.modes a:not([aria-current=true]):hover{background:rgba(255,255,255,.1);color:#fff}}
+
+nav{display:flex;gap:4px;flex:1;min-width:0}
+nav a{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;color:#C5CEDB;text-decoration:none;font-size:14px;font-weight:600;transition:background .25s var(--ease),color .2s}
+nav a svg{width:18px;height:18px}
+nav a[aria-current=page]{background:rgba(255,255,255,.14);color:#fff}
+@media(hover:hover){nav a:hover{background:rgba(255,255,255,.09);color:#fff}}
+
+.out{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:none;color:#C5CEDB;font-size:14px;font-weight:600;transition:background .2s,color .2s}
+.out svg{width:18px;height:18px}
+@media(hover:hover){.out:hover{background:rgba(255,255,255,.09);color:#fff}}
+
+/* ===== Khung nội dung ===== */
+#app{max-width:960px;margin:0 auto;padding:24px 16px 56px}
+#app[data-mode=manage]{display:grid;gap:16px;align-content:start}
+#app[data-mode=train]{max-width:640px}
+#app[data-mode=train]:has(.lib){max-width:960px}
+/* Hiệu ứng vào trang chỉ ở chế độ Tập luyện (dùng thưa, theo ngày). Màn Quản lý dùng hàng trăm lần mỗi ngày nên đổi tab là tức thì. */
+#app[data-mode=train]>*{animation:rise .55s var(--ease) backwards}
+#app[data-mode=train]>*:nth-child(2){animation-delay:.04s}#app[data-mode=train]>*:nth-child(3){animation-delay:.08s}#app[data-mode=train]>*:nth-child(4){animation-delay:.12s}#app[data-mode=train]>*:nth-child(5){animation-delay:.16s}
+#app[data-mode=train]>*:nth-child(6){animation-delay:.2s}#app[data-mode=train]>*:nth-child(7){animation-delay:.24s}#app[data-mode=train]>*:nth-child(8){animation-delay:.28s}#app[data-mode=train]>*:nth-child(9){animation-delay:.32s}#app[data-mode=train]>*:nth-child(10){animation-delay:.36s}#app[data-mode=train]>*:nth-child(n+11){animation-delay:.4s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+
+/* ===== Điện thoại: header gọn + thanh điều hướng dưới cùng (4 mục mỗi chế độ) ===== */
+@media(max-width:640px){
+  .top{height:56px;gap:8px}
+  .modes{margin-left:auto}
+  .out{width:44px;padding:0;justify-content:center}.out span{display:none}
+  #app{padding:20px 16px calc(104px + env(safe-area-inset-bottom))}
+  nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:6px;border-radius:24px;background:var(--navbg);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);border:1px solid var(--line);box-shadow:0 16px 36px -10px rgba(17,29,51,.35)}
+  nav a{flex-direction:column;justify-content:center;gap:2px;min-height:58px;padding:6px 4px;font-size:12px;color:var(--mut);border-radius:18px;background:none!important}
+  nav a::before{content:"";position:absolute;top:6px;left:50%;width:58px;height:32px;margin-left:-29px;border-radius:999px;background:color-mix(in srgb,var(--acc-t) 16%,var(--card));transform:scaleX(.35);opacity:0;transition:transform .45s var(--ease),opacity .25s}
+  nav a svg,nav a span{position:relative}nav a svg{width:22px;height:22px;transition:transform .35s var(--ease)}
+  nav a[aria-current=page]{color:var(--acc-t)}nav a[aria-current=page]::before{transform:none;opacity:1}nav a[aria-current=page] svg{transform:translateY(-1px)}
+}
+@media(max-width:440px){.logo span:last-child{display:none}.modes a{padding:0 12px}}
+
+/* ===== Màn Quản lý: khung, biểu mẫu, bảng ===== */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;overflow-x:auto;box-shadow:var(--sh1)}
+.panel h2{margin:0 0 12px;font-size:17px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row input,.row select{flex:1;min-width:130px}
+.panel input,.panel select{min-height:44px;padding:0 12px;border:1px solid var(--line2);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;transition:border-color .2s,box-shadow .2s}
+.panel input:focus,.panel select:focus{outline:none;border-color:var(--acc-t);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc-t) 25%,transparent)}
+.panel button{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:600 15px/1 'Be Vietnam Pro',system-ui,sans-serif;transition:background .2s,transform .15s var(--ease)}
+.panel button:active{transform:scale(.97)}
+@media(hover:hover){.panel button:hover{background:var(--acc2)}}
+.panel td button{background:var(--soft2);color:var(--ink)}
+@media(hover:hover){.panel td button:hover{background:var(--line2)}}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+th{color:var(--mut);font-size:13px;font-weight:600;white-space:nowrap}
+td form.row{flex-wrap:nowrap}td form.row select{min-width:150px}
+td[colspan]{color:var(--mut);padding:20px 12px}
+code{font-size:12px;color:var(--mut)}
+/* Điện thoại: rút gọn mã QR bằng dấu … (chữ đầy đủ vẫn nằm trong trang nên chọn/sao chép được) và cho form bán gói xuống dòng */
+@media(max-width:640px){td code{display:inline-block;max-width:9ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}td form.row{flex-wrap:wrap}}
+
+/* Kết quả check-in: màu + biểu tượng + chữ, không chỉ dựa vào màu */
+.res{margin-top:12px;padding:14px 16px;border-radius:14px;font-size:17px;font-weight:600;color:#fff}
+.res.pass{background:var(--good)}.res.fail{background:var(--err-fill)}
+
+/* ===== Cổng đăng nhập: "/" cho hội viên, "/admin" cho quản trị ===== */
+#app[data-mode=auth]{max-width:none;padding:0}
+.gate[data-door=admin]{--gate-glow:#4A5E8C}      /* quản trị: xanh xám, trầm hơn */
+.gate{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
+.gate__brand{position:relative;display:flex;flex-direction:column;gap:18px;padding:max(18px,env(safe-area-inset-top)) 24px 24px;color:var(--gate-ink);overflow:hidden;
+  background:radial-gradient(90% 120% at 100% 0,color-mix(in srgb,var(--gate-glow) 75%,transparent) 0,transparent 62%),linear-gradient(160deg,var(--gate-top),var(--gate-bottom))}
+.gate__brand .logo{font-size:22px}
+.gate__brand .logo span:last-child{display:inline} /* header ẩn chữ GymOS ở màn hẹp; ở cổng đăng nhập thì giữ */
+.gate__copy h1{margin:0 0 8px;color:#fff;font-size:clamp(24px,6.4vw,30px);max-width:18ch;text-wrap:balance}
+.gate__copy p{margin:0;color:var(--gate-mut);max-width:38ch}
+.gate__bar{width:100%;max-width:230px;height:auto;margin-top:2px}
+.gate__rod,.gate__pl{stroke:none}
+.gate__rod{fill:var(--rod)}
+.gate__pl.l,.gate__pl.r{fill:var(--plate-big)}
+.gate__pl[style*="--i:1"]{fill:var(--plate-mid)}.gate__pl[style*="--i:2"]{fill:var(--plate-small)}
+.gate__form{display:grid;align-content:start;gap:16px;width:100%;max-width:460px;margin:0 auto;padding:22px 20px calc(36px + env(safe-area-inset-bottom))}
+.gate__body{display:grid;gap:14px}
+.gate h2{margin:6px 0 0;font-size:22px;letter-spacing:-.01em;display:block}
+.gate__lead{margin:-6px 0 0;color:var(--mut);font-size:15px}
+.gate form{display:grid;gap:14px}
+
+/* Chọn cổng: hai liên kết thật (chuyển trang), cùng dáng với công tắc Mặt trước / Mặt sau */
+.door{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:var(--soft2)}
+.door a{display:grid;place-items:center;min-height:44px;border-radius:999px;color:var(--ink2);font-size:15px;font-weight:600;text-decoration:none;transition:background .25s var(--ease),color .2s}
+.door a[aria-current=page]{background:linear-gradient(180deg,var(--inv2),var(--inv));color:#fff;box-shadow:0 4px 12px -2px rgba(17,29,51,.45)}
+@media(hover:hover){.door a:not([aria-current]):hover{background:var(--soft)}}
+
+/* Ô nhập: nhãn luôn hiện (không dùng placeholder thay nhãn) */
+.gfld{display:grid;gap:6px}
+.gfld label{font-size:14px;font-weight:600;color:var(--ink2)}
+.gfld input{width:100%;min-height:var(--field-h);padding:0 14px;border:1px solid var(--line2);border-radius:var(--field-r);background:var(--card);color:var(--ink);font:inherit;transition:border-color .2s,box-shadow .2s}
+.gfld input:focus{outline:none;border-color:var(--acc-t);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc-t) 25%,transparent)}
+.gfld small{color:var(--mut);font-size:13px;line-height:1.4}
+.pw{position:relative;display:block}.pw input{padding-right:76px}
+.pw button{position:absolute;top:4px;right:4px;bottom:4px;min-width:64px;border:0;border-radius:10px;background:none;color:var(--acc-t);font:600 14px/1 'Be Vietnam Pro',system-ui,sans-serif}
+@media(hover:hover){.pw button:hover{background:var(--soft)}}
+.gate__go{min-height:52px;margin-top:2px;border:0;border-radius:var(--field-r);background:linear-gradient(180deg,var(--acc2),var(--acc));color:#fff;font:700 16px/1 'Be Vietnam Pro',system-ui,sans-serif;box-shadow:0 10px 20px -12px rgba(15,118,110,.8);transition:transform .15s var(--ease),opacity .2s}
+.gate__go:active{transform:scale(.98)}.gate__go:disabled{opacity:.7;cursor:progress}
+.gate__err{margin:0;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--err) 12%,var(--card));color:var(--err);font-size:14.5px;font-weight:600}
+.gate__err:empty{display:none}
+.gate__alt{display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--acc-t);font-weight:600;text-decoration:none}
+@media(hover:hover){.gate__alt:hover{text-decoration:underline}}
+
+/* Máy tính: hai cột, khung thương hiệu bên trái chiếm hết chiều cao */
+@media(min-width:880px){
+  .gate{grid-template-columns:minmax(0,5fr) minmax(0,4fr);align-content:stretch}
+  .gate__brand{gap:0;padding:48px 56px}
+  .gate__copy{margin-top:auto}                   /* chữ và thanh tạ gom xuống đáy khung, logo ở trên */
+  .gate__copy h1{font-size:clamp(34px,3.4vw,46px)}
+  .gate__bar{max-width:min(100%,460px);margin-top:40px}
+  .gate__form{align-content:center;max-width:480px;padding:48px 40px}
+}
+
+/* Chuyển động: một khoảnh khắc khi mở trang (hiếm, nên được phép "diễn"). Bánh tạ lớn vào trước, nhỏ vào sau; biểu mẫu hiện nhẹ. */
+.gate--in .gate__rod{animation:rod .4s var(--ease) backwards}
+.gate--in .gate__pl{animation:plate .8s var(--ease) backwards;animation-delay:calc(var(--i) * 80ms + 140ms)}
+.gate--in .gate__pl.l{--dx:-28px}.gate--in .gate__pl.r{--dx:28px}
+.gate--in .gate__form{animation:enter .5s var(--ease) 80ms backwards}
+@keyframes rod{from{opacity:0}}
+@keyframes plate{from{opacity:0;transform:translateX(var(--dx))}}
+@keyframes enter{from{opacity:0;transform:translateY(8px);filter:blur(4px)}}
+
+/* ===== Thẻ hội viên (hội viên đăng nhập ở trang thường) ===== */
+.acct{display:flex;align-items:center;gap:8px;min-height:44px;margin-left:auto;padding:0 14px;border-radius:999px;color:#C5CEDB;font-size:14px;font-weight:600;text-decoration:none;transition:background .25s var(--ease),color .2s}
+.acct svg{width:18px;height:18px}
+.acct[aria-current=page]{background:rgba(255,255,255,.14);color:#fff}
+@media(hover:hover){.acct:hover{background:rgba(255,255,255,.09);color:#fff}}
+@media(max-width:640px){.acct{width:44px;padding:0;justify-content:center}.acct span{display:none}}
+.mcard{padding:24px 22px;border-radius:26px;color:#fff;background:radial-gradient(120% 140% at 100% 0,#1F8E83 0,rgba(31,142,131,0) 55%),linear-gradient(135deg,#1B2C4A,#111D33);box-shadow:0 14px 28px -14px rgba(17,29,51,.7)}
+.mcard__gym{margin:0 0 4px;color:#B9C4D3;font-weight:600}
+.mcard h1{margin:0 0 6px;color:#fff}
+.mcard__plan{margin:0 0 22px;color:#E4EAF2}
+.mcard__code{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 16px;border-radius:16px;background:rgba(255,255,255,.1)}
+.mcard__code div{display:grid;flex:1;gap:2px;min-width:0}
+.mcard__code span{font-size:13px;color:#B9C4D3}
+.mcard__code code{color:#fff;font-size:14px;overflow-wrap:anywhere}
+.mcard__code button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--hi);color:var(--on-hi);font:700 14px/1 'Be Vietnam Pro',system-ui,sans-serif;transition:transform .15s var(--ease)}
+.mcard__code button:active{transform:scale(.96)}
+
+/* Quản lý: trạng thái tài khoản hội viên trong bảng */
+td form[data-f=pw]{flex-wrap:nowrap}td form[data-f=pw] input{flex:none;width:128px;min-width:0}
+td small{display:block;margin-bottom:6px;color:var(--mut);font-size:12.5px}td small.ok{color:var(--acc-t)}
+
+
+/* ===== Thông báo nhanh ===== */
+#toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:60;max-width:calc(100% - 32px);background:var(--good);color:#fff;padding:12px 20px;border-radius:14px;font-weight:600;box-shadow:var(--sh2);opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}#toast.bad{background:var(--err-fill)}
+@media(max-width:640px){#toast{bottom:calc(98px + env(safe-area-inset-bottom))}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
